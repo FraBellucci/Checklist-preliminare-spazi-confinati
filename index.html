@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist Ambienti Confinati</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .info-section {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .info-field {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        textarea {
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            background: #667eea;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background 0.2s;
+        }
+        
+        .checklist-item:hover {
+            background: #f7fafc;
+        }
+        
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .item-text {
+            flex: 1;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+        
+        .note-field {
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-print {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-reset {
+            background: #e53e3e;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background: #c53030;
+        }
+        
+        .btn-save {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: #38a169;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .button-group {
+                display: none;
+            }
+            
+            input[type="checkbox"] {
+                -webkit-appearance: checkbox;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .info-row,
+            .signature-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+        
+        .status-ok {
+            background: #48bb78;
+        }
+        
+        .status-warning {
+            background: #ed8936;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CHECKLIST ACCESSO AMBIENTI CONFINATI</h1>
+            <p class="subtitle">D.Lgs 81/2008 - Artt. 66, 121 | Linee Guida INAIL 2025</p>
+        </div>
+
+        <div class="info-section">
+            <div class="info-row">
+                <div class="info-field">
+                    <label>Azienda</label>
+                    <input type="text" id="azienda" placeholder="Ragione sociale">
+                </div>
+                <div class="info-field">
+                    <label>Data intervento</label>
+                    <input type="date" id="data">
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-field">
+                    <label>Luogo intervento</label>
+                    <input type="text" id="luogo" placeholder="Indirizzo e ubicazione specifica">
+                </div>
+                <div class="info-field">
+                    <label>Orario inizio</label>
+                    <input type="time" id="orario">
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-field" style="grid-column: 1 / -1;">
+                    <label>Tipo di ambiente confinato</label>
+                    <input type="text" id="ambiente" placeholder="Es: Silos, cisterna, vasca, fossa liquami, ecc.">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">1. VALUTAZIONE PRELIMINARE</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="v1">
+                <label for="v1" class="item-text">Valutazione dei rischi specifica redatta e aggiornata</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="v2">
+                <label for="v2" class="item-text">Identificazione e caratterizzazione dell'ambiente confinato completata</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="v3">
+                <label for="v3" class="item-text">Analisi storica di precedenti interventi o incidenti verificata</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="v4">
+                <label for="v4" class="item-text">Permesso di lavoro firmato e autorizzato dal Datore di Lavoro</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">2. MISURAZIONI ATMOSFERA</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="m1">
+                <label for="m1" class="item-text">Misurazione O₂ effettuata (range sicuro: 19,5% - 23,5%)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="m2">
+                <label for="m2" class="item-text">Misurazione gas tossici: H₂S, CO, NH₃ (< valori TLV-TWA)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="m3">
+                <label for="m3" class="item-text">Rilevazione gas combustibili/esplosivi (< 10% LEL)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="m4">
+                <label for="m4" class="item-text">Strumentazione di rilevamento calibrata e certificata</label>
+            </div>
+            <div class="note-field">
+                <label>Note misurazioni</label>
+                <textarea id="note-misurazioni" placeholder="Valori rilevati, marca strumento, n° certificazione..."></textarea>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">3. VENTILAZIONE E BONIFICA</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="b1">
+                <label for="b1" class="item-text">Ventilazione naturale verificata (aperture, correnti d'aria)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="b2">
+                <label for="b2" class="item-text">Ventilazione forzata attivata prima dell'accesso (se necessaria)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="b3">
+                <label for="b3" class="item-text">Bonifica preliminare effettuata (lavaggio, aspirazione, svuotamento)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="b4">
+                <label for="b4" class="item-text">Sistema di ventilazione mantenuto attivo durante tutto l'intervento</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">4. DISPOSITIVI DI PROTEZIONE INDIVIDUALE</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="d1">
+                <label for="d1" class="item-text">Imbracatura di sicurezza con punto di ancoraggio certificato</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="d2">
+                <label for="d2" class="item-text">Sistema di recupero (tripode, verricello, paranco) verificato</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="d3">
+                <label for="d3" class="item-text">APVR (autorespiratore) o sistema respiratorio adeguato disponibile</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="d4">
+                <label for="d4" class="item-text">DPI completi: casco, guanti, calzature, tuta (se necessaria)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="d5">
+                <label for="d5" class="item-text">Rilevatore portatile multi-gas indossato dall'operatore</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">5. ORGANIZZAZIONE LAVORO E SORVEGLIANZA</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="o1">
+                <label for="o1" class="item-text">Addetto alla sorveglianza esterna presente e formato</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="o2">
+                <label for="o2" class="item-text">Sistema di comunicazione attivo (radio, corda segnaletica, visivo)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="o3">
+                <label for="o3" class="item-text">Numero massimo operatori all'interno definito e rispettato</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="o4">
+                <label for="o4" class="item-text">Turnazione programmata per evitare affaticamento e stress termico</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="o5">
+                <label for="o5" class="item-text">Divieto di lavoro in solitaria confermato</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">6. PIANO DI EMERGENZA</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="e1">
+                <label for="e1" class="item-text">Procedura di emergenza scritta e comunicata a tutti gli operatori</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="e2">
+                <label for="e2" class="item-text">Kit di primo soccorso presente e accessibile</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="e3">
+                <label for="e3" class="item-text">Numeri di emergenza (118, VVF) affissi e visibili</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="e4">
+                <label for="e4" class="item-text">Prova di evacuazione simulata effettuata</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="e5">
+                <label for="e5" class="item-text">Squadra di recupero identificata e addestrata</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">7. FORMAZIONE E INFORMAZIONE</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="f1">
+                <label for="f1" class="item-text">Tutto il personale ha ricevuto formazione specifica art. 66 D.Lgs 81/08</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="f2">
+                <label for="f2" class="item-text">Addestramento pratico su DPI e procedure di emergenza documentato</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="f3">
+                <label for="f3" class="item-text">Briefing pre-intervento svolto con tutti gli operatori coinvolti</label>
+            </div>
+        </div>
+
+        <div class="note-field">
+            <label>Annotazioni e osservazioni aggiuntive</label>
+            <textarea id="note-generali" placeholder="Eventuali criticità rilevate, azioni correttive, anomalie..."></textarea>
+        </div>
+
+        <div class="signature-section">
+            <div class="info-field">
+                <label>Responsabile intervento</label>
+                <input type="text" id="responsabile" placeholder="Nome e cognome">
+            </div>
+            <div class="info-field">
+                <label>Firma (digitare nome)</label>
+                <input type="text" id="firma-resp" placeholder="Nome cognome">
+            </div>
+            <div class="info-field">
+                <label>RSPP/Preposto</label>
+                <input type="text" id="rspp" placeholder="Nome e cognome">
+            </div>
+            <div class="info-field">
+                <label>Firma (digitare nome)</label>
+                <input type="text" id="firma-rspp" placeholder="Nome cognome">
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-save" onclick="salvaChecklist()">💾 Salva Dati</button>
+            <button class="btn-print" onclick="window.print()">🖨️ Stampa</button>
+            <button class="btn-reset" onclick="resetForm()">🔄 Reset</button>
+        </div>
+    </div>
+
+    <script>
+        // Imposta data odierna di default
+        document.getElementById('data').valueAsDate = new Date();
+        
+        // Salva checklist in localStorage
+        function salvaChecklist() {
+            const data = {
+                azienda: document.getElementById('azienda').value,
+                data: document.getElementById('data').value,
+                luogo: document.getElementById('luogo').value,
+                orario: document.getElementById('orario').value,
+                ambiente: document.getElementById('ambiente').value,
+                noteMisurazioni: document.getElementById('note-misurazioni').value,
+                noteGenerali: document.getElementById('note-generali').value,
+                responsabile: document.getElementById('responsabile').value,
+                firmaResp: document.getElementById('firma-resp').value,
+                rspp: document.getElementById('rspp').value,
+                firmaRspp: document.getElementById('firma-rspp').value,
+                checkboxes: {}
+            };
+            
+            // Salva stato di tutte le checkbox
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                data.checkboxes[cb.id] = cb.checked;
+            });
+            
+            localStorage.setItem('checklist_ambienti_confinati', JSON.stringify(data));
+            alert('✅ Checklist salvata con successo!');
+        }
+        
+        // Carica dati salvati all'avvio
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('checklist_ambienti_confinati');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('azienda').value = data.azienda || '';
+                document.getElementById('data').value = data.data || '';
+                document.getElementById('luogo').value = data.luogo || '';
+                document.getElementById('orario').value = data.orario || '';
+                document.getElementById('ambiente').value = data.ambiente || '';
+                document.getElementById('note-misurazioni').value = data.noteMisurazioni || '';
+                document.getElementById('note-generali').value = data.noteGenerali || '';
+                document.getElementById('responsabile').value = data.responsabile || '';
+                document.getElementById('firma-resp').value = data.firmaResp || '';
+                document.getElementById('rspp').value = data.rspp || '';
+                document.getElementById('firma-rspp').value = data.firmaRspp || '';
+                
+                // Ripristina checkbox
+                Object.keys(data.checkboxes || {}).forEach(id => {
+                    const cb = document.getElementById(id);
+                    if (cb) cb.checked = data.checkboxes[id];
+                });
+            }
+        });
+        
+        // Reset form
+        function resetForm() {
+            if (confirm('⚠️ Vuoi davvero cancellare tutti i dati? Questa operazione non può essere annullata.')) {
+                localStorage.removeItem('checklist_ambienti_confinati');
+                document.querySelectorAll('input[type="text"], input[type="date"], input[type="time"], textarea').forEach(el => {
+                    el.value = '';
+                });
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                    cb.checked = false;
+                });
+                document.getElementById('data').valueAsDate = new Date();
+                alert('✅ Form resettato!');
+            }
+        }
+    </script>
+</body>
+</html>
